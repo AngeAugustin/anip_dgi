@@ -124,11 +124,14 @@ postgresql://USER:PASSWORD@HOST/neondb?sslmode=require&serverVersion=16
 
 Au démarrage, le conteneur exécute automatiquement les migrations.
 
-### 4. Charger les données de référence (une fois)
+### 4. Charger les données de référence
 
-Dans le **Shell** Render :
+Le seed s'exécute **automatiquement** au démarrage du conteneur (`app:seed-referentials`, idempotent).
+
+Sans Shell Render, tu peux aussi peupler Neon **depuis ta machine locale** :
 
 ```bash
+$env:DATABASE_URL="postgresql://neondb_owner:xxx@ep-xxx.neon.tech/neondb?sslmode=require&serverVersion=16"
 php bin/console app:seed-referentials
 ```
 
