@@ -40,7 +40,16 @@ RUN composer install \
     --optimize-autoloader
 
 COPY . .
-RUN mkdir -p var/cache var/log \
+
+# Symfony Dotenv exige un fichier .env ; les vraies valeurs viennent des variables Render.
+RUN printf '%s\n' \
+        'APP_ENV=prod' \
+        'APP_DEBUG=0' \
+        'APP_SECRET=change-me' \
+        'DATABASE_URL="postgresql://localhost:5432/app?serverVersion=16&charset=utf8"' \
+        'DEFAULT_URI=http://localhost' \
+        > .env \
+    && mkdir -p var/cache var/log \
     && composer dump-autoload --optimize --classmap-authoritative --no-dev \
     && chown -R www-data:www-data var
 
