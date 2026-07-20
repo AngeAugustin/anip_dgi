@@ -1,0 +1,15 @@
+.git
+.idea
+.vscode
+.cursor
+.env
+.env.local
+.env.*.local
+.env.test
+.phpunit.cache
+.phpunit.result.cache
+var/
+vendor/
+tests/
+README.md
+**/*.md

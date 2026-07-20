@@ -1,0 +1,14 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: API DGI / ANIP
+            description: |
+                API REST de consultation des référentiels DGI (IFU) et ANIP (NPI).
+                Versionnée sous le préfixe `/api/v1`.
+            version: 1.0.0
+        servers:
+            - url: /
+              description: Serveur local
+    areas:
+        path_patterns:
+            - ^/api(?!/doc$)
