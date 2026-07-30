@@ -1,0 +1,27 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Dgi {
+  id            Int    @id @default(autoincrement())
+  ifu           String @unique @db.VarChar(13)
+  raisonSociale String @map("raison_sociale") @db.VarChar(255)
+
+  @@map("dgi")
+}
+
+model Anip {
+  id        Int    @id @default(autoincrement())
+  npi       String @unique @db.VarChar(16)
+  nom       String @db.VarChar(100)
+  prenom    String @db.VarChar(100)
+  telephone String @db.VarChar(20)
+
+  @@map("anip")
+}
