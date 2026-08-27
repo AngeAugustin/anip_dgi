@@ -18,7 +18,7 @@ model Dgi {
 
 model Anip {
   id        Int    @id @default(autoincrement())
-  npi       String @unique @db.VarChar(16)
+  npi       String @unique @db.VarChar(10)
   nom       String @db.VarChar(100)
   prenom    String @db.VarChar(100)
   telephone String @db.VarChar(20)

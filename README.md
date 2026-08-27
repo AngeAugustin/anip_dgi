@@ -39,7 +39,7 @@ npm run dev
 | Méthode | URL | Description |
 |---------|-----|-------------|
 | GET | `/api/v1/dgi/{ifu}` | Recherche IFU (13 chiffres) |
-| GET | `/api/v1/anip/{npi}` | Recherche NPI (16 chiffres) |
+| GET | `/api/v1/anip/{npi}` | Recherche NPI (10 chiffres) |
 | GET | `/api/v1/health` | Santé API + PostgreSQL |
 | GET | `/api/doc` | Swagger UI |
 
@@ -53,8 +53,12 @@ npm test
 
 1. Pousser le dépôt sur GitHub
 2. Importer le projet sur [vercel.com](https://vercel.com)
-3. Variable d'environnement : `DATABASE_URL` (Neon avec `sslmode=require`)
-4. Deploy — les commandes `prisma generate` et `next build` s'exécutent via `npm run build`
-5. Une fois : `npx prisma db push` puis `npm run db:seed` en local pointant vers Neon
+3. Variable d'environnement : `DATABASE_URL` (Neon avec `sslmode=require`) — requise **au build** et au runtime
+4. Deploy — `vercel.json` exécute automatiquement :
+   - `prisma generate`
+   - `prisma db push` (schéma)
+   - `npm run db:seed:anip` (données ANIP de test)
+   - `next build`
+5. Au cold start, `instrumentation.ts` ré-applique le seed ANIP avant le reste de l'API
 
-Pas de cold start long comme sur Render Free : Vercel serverless réveille vite, et Neon reste disponible.
+Pour peupler aussi le référentiel DGI sur Neon : `npm run db:seed` en local pointant vers la même `DATABASE_URL`.

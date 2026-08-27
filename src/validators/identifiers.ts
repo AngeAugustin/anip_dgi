@@ -8,7 +8,7 @@ const ifuSchema = z
 
 const npiSchema = z
   .string()
-  .regex(/^\d{16}$/, "Format NPI invalide");
+  .regex(/^\d{10}$/, "Format NPI invalide");
 
 export function validateIfu(ifu: string): string {
   const result = ifuSchema.safeParse(ifu);

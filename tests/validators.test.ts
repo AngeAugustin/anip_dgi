@@ -19,10 +19,10 @@ describe("validateIfu", () => {
 
 describe("validateNpi", () => {
   it("accepte un NPI valide", () => {
-    expect(validateNpi("1234567890123456")).toBe("1234567890123456");
+    expect(validateNpi("1234567890")).toBe("1234567890");
   });
 
-  it.each(["123", "12345678901234567", "123456789012345A", ""])(
+  it.each(["123", "12345678901", "1234567890A", ""])(
     "rejette un NPI invalide: %s",
     (npi) => {
       expect(() => validateNpi(npi)).toThrow(ValidationError);

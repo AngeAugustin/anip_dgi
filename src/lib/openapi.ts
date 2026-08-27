@@ -74,7 +74,7 @@ export const openApiDocument = {
             name: "npi",
             in: "path",
             required: true,
-            schema: { type: "string", pattern: "^\\d{16}$", example: "1234567890123456" },
+            schema: { type: "string", pattern: "^\\d{10}$", example: "1234567890" },
           },
         ],
         responses: {
@@ -85,9 +85,9 @@ export const openApiDocument = {
                 example: {
                   success: true,
                   data: {
-                    npi: "1234567890123456",
-                    nom: "AHOUANVOEBLA",
-                    prenom: "Jean",
+                    npi: "1234567890",
+                    nom: "NOM1",
+                    prenom: "PRENOM1",
                     telephone: "0199999999",
                   },
                 },
