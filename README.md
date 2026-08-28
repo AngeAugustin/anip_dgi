@@ -56,6 +56,7 @@ npm test
 3. Variable d'environnement : `DATABASE_URL` (Neon avec `sslmode=require`) — requise **au build** et au runtime
 4. Deploy — `vercel.json` exécute automatiquement :
    - `prisma generate`
+   - `npm run db:prepare` (vide la table ANIP si des NPI 16 chiffres bloquent la migration)
    - `prisma db push` (schéma)
    - `npm run db:seed:anip` (données ANIP de test)
    - `next build`
