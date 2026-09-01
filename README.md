@@ -58,8 +58,8 @@ npm test
    - `prisma generate`
    - `npm run db:prepare` (vide la table ANIP si des NPI 16 chiffres bloquent la migration)
    - `prisma db push` (schéma)
-   - `npm run db:seed:anip` (données ANIP de test)
+   - `npm run db:seed` (données ANIP + DGI de test)
    - `next build`
 5. Au cold start, `instrumentation.ts` ré-applique le seed ANIP avant le reste de l'API
 
-Pour peupler aussi le référentiel DGI sur Neon : `npm run db:seed` en local pointant vers la même `DATABASE_URL`.
+Pour peupler manuellement la base Neon : `npm run db:seed` en local pointant vers la même `DATABASE_URL`.
