@@ -1,6 +1,11 @@
 export type DgiResponseDTO = {
   ifu: string;
   raisonSociale: string;
+  telephone: string;
+  email: string;
+  adresse: string;
+  nomPromoteur: string;
+  prenomPromoteur: string;
 };
 
 export type AnipResponseDTO = {

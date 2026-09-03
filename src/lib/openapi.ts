@@ -34,7 +34,12 @@ export const openApiDocument = {
                   success: true,
                   data: {
                     ifu: "1234567890123",
-                    raisonSociale: "SOCIETE ABC SARL",
+                    raisonSociale: "EMPLOYEUR_000001",
+                    telephone: "0210000001",
+                    email: "employeur000001@example.com",
+                    adresse: "ADRESSE_000001",
+                    nomPromoteur: "PROMOTEUR_NOM_000001",
+                    prenomPromoteur: "PROMOTEUR_PRENOM_000001",
                   },
                 },
               },

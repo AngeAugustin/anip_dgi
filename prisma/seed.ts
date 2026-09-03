@@ -8,11 +8,34 @@ const prisma = new PrismaClient();
 async function main() {
   await seedAnip(prisma);
 
-  for (const [ifu, raisonSociale] of dgiRecords) {
+  for (const [
+    ifu,
+    raisonSociale,
+    telephone,
+    email,
+    adresse,
+    nomPromoteur,
+    prenomPromoteur,
+  ] of dgiRecords) {
     await prisma.dgi.upsert({
       where: { ifu },
-      update: { raisonSociale },
-      create: { ifu, raisonSociale },
+      update: {
+        raisonSociale,
+        telephone,
+        email,
+        adresse,
+        nomPromoteur,
+        prenomPromoteur,
+      },
+      create: {
+        ifu,
+        raisonSociale,
+        telephone,
+        email,
+        adresse,
+        nomPromoteur,
+        prenomPromoteur,
+      },
     });
   }
 

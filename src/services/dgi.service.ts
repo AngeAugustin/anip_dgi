@@ -14,5 +14,10 @@ export async function findDgiByIfu(ifu: string): Promise<DgiResponseDTO> {
   return {
     ifu: dgi.ifu,
     raisonSociale: dgi.raisonSociale,
+    telephone: dgi.telephone,
+    email: dgi.email,
+    adresse: dgi.adresse,
+    nomPromoteur: dgi.nomPromoteur,
+    prenomPromoteur: dgi.prenomPromoteur,
   };
 }
